@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint Tracking System</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #eaf2f8;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: auto;
+        }
+        input, button {
+            padding: 12px;
+            margin: 10px;
+            width: 85%;
+        }
+        button {
+            background: #2471a3;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Complaint Tracking System</h1>
+        <p>Submit Your Complaint</p>
+        <input id="complaint" placeholder="Enter your complaint">
+        <button onclick="submitComplaint()">Submit</button>
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        function submitComplaint() {
+            let complaint = document.getElementById("complaint").value;
+            if (complaint === "") {
+                alert("Please enter your complaint");
+            } else {
+                let id = "CMP" + Math.floor(Math.random()*10000);
+                document.getElementById("result").innerText =
+                    "Your Complaint ID: " + id;
+            }
+        }
+    </script>
+</body>
+</html>
